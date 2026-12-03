@@ -2,26 +2,29 @@
 
 ## Threat model
 
-`Trysac.DotnetFrameworkToNet8Migration` is a pure library without I/O. The main risks are:
+`Trysac.DotnetFrameworkToNet8Migration` reads files under a path supplied by the caller and reports findings. It does not execute, compile or fetch the analysed code.
 
-- **Supply chain**: a compromised NuGet package, SDK or CI action. Mitigation: base class library
-  only, every package pinned to an exact version with a committed `packages.lock.json` restored in
-  locked mode, `dotnet list package --vulnerable` (the NuGet advisory database) and OSV-Scanner over
-  the lock files in the gates, Dependabot weekly updates, actions pinned by commit SHA, minimal
-  workflow permissions, the SDK pinned in `global.json`.
-- **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
-  and in CI; `.env` files are git-ignored.
-- **Insecure code**: command injection, unsafe deserialization, disabled TLS validation.
-  Mitigation: the .NET analyzers (`latest-recommended`, including the security rules) and nullable
-  warnings as errors, and the factory's Semgrep rules (`.semgrep/factory-rules.yml`, `nosemgrep`
-  ignored); fix the code instead of silencing it.
-- **Untrusted input**: callers may pass hostile strings. Mitigation: validate input and throw
-  explicit, documented exceptions; never deserialize untrusted bytes with `BinaryFormatter`;
-  never start a shell with untrusted data.
+### Defended
+
+- **No execution of analysed code**: sources and project files are read as text only. Nothing is compiled, run or restored.
+- **No network and no environment reads**: the library makes no network calls and reads no environment variables.
+- **Resource limits**: at most 2000 projects, 50000 relevant files, 2,000,000 bytes per file and 32 directory levels (`Net8Planner` constants). Exceeding a limit throws `MigrationException` with a stable code.
+- **Link and junction escape**: directory reparse points are skipped during the walk, and `bin`, `obj`, `.git` and `node_modules` are not entered.
+- **Regex denial of service**: all patterns are compiled with a 1000 ms match timeout.
+- **Error text**: messages are capped at 200 characters.
+- **Output**: output is deterministic and no file is written by the library.
+
+### Not defended
+
+- **Caller-chosen path**: the library reads whatever path the caller names. It does not confine reads to a root directory. Callers that take paths from untrusted users must restrict them.
+- **Reparse points of files**: only directory reparse points are skipped. A file reached through a symbolic link is read.
+- **Time-out errors**: a `RegexMatchTimeoutException` is not caught by `Cli.Run`, which only maps `MigrationException` and I/O errors. Callers must handle it.
+- **Race conditions**: file size is checked before the file is read, so a file can change in between.
+- **Memory use**: each accepted file is read fully into memory, so total use can reach the file count multiplied by the per-file limit.
+- **Detection accuracy**: the rules are text heuristics. They can miss findings and can report false positives. The local package table is data only and must be verified manually.
 
 ## Publishing
 
-Releases are git tags; publishing to nuget.org needs an account and an API key, which are never
-stored in the repository.
+No publishing workflow is part of this repository.
 
-To report a vulnerability, see [SECURITY.md](../SECURITY.md).
+To report a vulnerability, use the security policy of the repository that hosts this code.

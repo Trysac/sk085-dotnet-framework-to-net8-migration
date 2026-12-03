@@ -1,16 +1,15 @@
-# dotnet-framework-to-net8-migration
+# Trysac.DotnetFrameworkToNet8Migration
 
-> Plan a .NET Framework 4.x to .NET 8 migration project by project: dependency order, package compatibility, API blockers and test gates. Reads csproj, packages.config and sources NuGet package `Trysac.DotnetFrameworkToNet8Migration`, namespace `Trysac.DotnetFrameworkToNet8Migration`, MIT
-> licensed, .NET >= 10, base class library only.
+> Plans a .NET Framework 4.x to .NET 8 migration project by project: dependency order, package compatibility, API blockers and test gates. Reads csproj, packages.config and sources. NuGet package Trysac.DotnetFrameworkToNet8Migration, namespace Trysac.DotnetFrameworkToNet8Migration, MIT licensed, .NET 10, base class library only.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
+- [README](README.md): problem, install, usage example, public API, rules and exit codes
 - [Architecture](docs/ARCHITECTURE.md): shape of the library and its public API
+- [Security](docs/SECURITY.md): threat model, defended and not defended
 - [Testing](docs/TESTING.md): how to run and extend the tests
+- [Project](docs/PROJECT.md): objective, scope and out of scope
 
 ## Optional
 
-- [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
+- [Stack](docs/STACK.md): tools used

@@ -4,22 +4,15 @@
 
 | Tool | Why |
 |---|---|
-| .NET 10 (LTS) + C# 14 | `net10.0`, nullable reference types; the SDK version is pinned in `global.json`. |
-| dotnet CLI + MSBuild | The standard build; shared settings in `Directory.Build.props`, one solution `Library.sln`. |
-| dotnet format | Whitespace, code style (`.editorconfig`) and analyzer fixes; no options to argue about. |
-| .NET analyzers (`latest-recommended`) | Quality, reliability and security rules plus code style in the build, warnings as errors. |
-| xUnit + FsCheck | Example-based and property-based tests. |
-| coverlet | Line coverage of the library; the gate reads its Cobertura report. |
-| NuGet lock files | `packages.lock.json` per project, restored in locked mode: reproducible builds. |
-| Semgrep CE + OSV-Scanner | The factory's own rules; OSV advisories over the lock files. |
-| gitleaks | Secret scanning locally and in CI. |
-| GitHub Actions + Dependabot | Thin CI wrapper over the local gates; weekly dependency updates. |
+| .NET 10 (`net10.0`) with C# and nullable reference types | Target of the library, as recorded in `src/packages.lock.json` and `tests/packages.lock.json`. |
+| .NET base class library | The only runtime dependency. Used for file access, regular expressions and JSON writing (`Utf8JsonWriter`). |
+| `GeneratedRegex` source generators | Compiled regular expressions with a match timeout of 1000 ms, in `src/Patterns.cs`. |
+| MSBuild (`Library.csproj`, `Library.Tests.csproj`) | Standard build. Packages are pinned to exact versions by the factory tooling. |
+| xUnit 2.9.3 with xunit.runner.visualstudio | Example-based tests in `tests/`. |
+| FsCheck.Xunit 3.6.0 | Property-based testing package referenced by the test project. |
+| Microsoft.NET.Test.Sdk 18.11.1 | Test host for `dotnet test`. |
+| coverlet.collector 10.1.0 | Coverage collection during `dotnet test`. |
 
 ## Discarded
 
-| Tool | Why not |
-|---|---|
-| `AnalysisMode` All | Hundreds of style-only rules that fight generated code; `latest-recommended` keeps the rules that find bugs. |
-| StyleCop.Analyzers | `dotnet format` and `.editorconfig` cover layout without another package. |
-| Central package management | One library and one test project; each project lists its own packages. |
-| Shell scripts for gates | Not portable to Windows; the gates are a C# program in `scripts/Check/`. |
+No discarded tools are recorded in this repository.

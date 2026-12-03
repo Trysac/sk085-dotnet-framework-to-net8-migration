@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added the net8-migrate planner (`Net8Planner`, `Report`, `Cli`) with rules SK085-R01 to SK085-R06, project ordering from leaf to root, JSON and Markdown output, the Lite skill and the PRO pack.
 - Initial project structure from the factory utility template.
