@@ -1,0 +1,24 @@
+<!-- Factory-owned file: agents must not edit it. Dependencies are added by the factory
+     (its scripts/AddDependency tool) at exact versions; shared settings live in
+     Directory.Build.props. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Trysac.DotnetFrameworkToNet8Migration</AssemblyName>
+    <RootNamespace>Trysac.DotnetFrameworkToNet8Migration</RootNamespace>
+    <PackageId>Trysac.DotnetFrameworkToNet8Migration</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Plan a .NET Framework 4.x to .NET 8 migration project by project: dependency order, package compatibility, API blockers and test gates. Reads csproj, packages.config and sources</Description>
+    <Authors>Miguel Gomez</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Trysac/sk085-dotnet-framework-to-net8-migration</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Trysac/sk085-dotnet-framework-to-net8-migration</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>
