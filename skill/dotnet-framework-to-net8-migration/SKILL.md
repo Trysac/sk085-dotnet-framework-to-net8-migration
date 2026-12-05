@@ -1,6 +1,8 @@
 ---
 name: dotnet-framework-to-net8-migration
 description: "Plan a .NET Framework 4.x to .NET 8 migration project by project: dependency order, package compatibility, API blockers and test gates. Reads csproj, packages.config and sources. Use when planning a .NET Framework 4.x solution's move to .NET 8."
+metadata:
+  version: "1.0.0"
 ---
 
 # .NET Framework to .NET 8 migration plan (Lite)
@@ -12,6 +14,14 @@ description: "Plan a .NET Framework 4.x to .NET 8 migration project by project: 
 - Code that uses `System.Web`, `Global.asax`, `ServiceModel` or `app.config`.
 
 Use it on your own code only. It reads text and never compiles or runs the solution.
+
+## When NOT to use
+
+- Code already on modern .NET: use dotnet-modern.
+- EF6 to EF Core migration files after the port: use ef-core-migrations-review.
+- Known vulnerabilities in NuGet packages: use jvm-dotnet-deps-review and a vulnerability scanner.
+- Rewriting a large application incrementally behind facades: use strangler-refactor-plan.
+- Performing the port: the skill plans order, blockers and gates; it does not convert projects.
 
 ## Agent flow
 
